@@ -20,9 +20,8 @@
 
     <!-- Navigation Links -->
     <nav class="nav-links">
-      <a class="nav-item" (click)="scrollTo('overview')">Overview</a>
+      <a class="nav-item" (click)="scrollTo('hero')">Overview</a>
       <a class="nav-item" (click)="scrollTo('projects')">Experience & Projects</a>
-      <a class="nav-item" (click)="scrollTo('interactive-showcase')">Interactive UI Showcase</a>
       <a class="nav-item" (click)="scrollTo('skills')">Skills Matrix</a>
       <a class="nav-item" (click)="scrollTo('education')">Education & Honors</a>
       <a class="nav-item" (click)="scrollTo('contact')">Contact</a>
@@ -68,11 +67,11 @@
         <div class="hero-badge-row">
           <span class="badge badge-blue">
             <span class="material-symbols-outlined">terminal</span>
-            Full Stack Developer (2 Years Experience)
+            Full Stack Developer (2+ Years Experience)
           </span>
           <span class="badge badge-mint">
             <span class="material-symbols-outlined">verified</span>
-            Spot Award Recipient @ Bizmetric
+            Spot Award Recipient &#64; Bizmetric Private Limited
           </span>
         </div>
 
@@ -82,9 +81,9 @@
         </h1>
 
         <p class="hero-description">
-          Full Stack Developer with <strong>2 years of experience</strong> in designing, developing, and maintaining
+          Full Stack Developer with <strong>2+ years of experience</strong> in designing, developing, and maintaining
           enterprise web applications using <strong>Angular</strong>, <strong>React.js</strong>, <strong>Node.js</strong>,
-          <strong>TypeScript</strong>, <strong>JavaScript</strong>, and <strong>MySQL</strong>. Experienced in building
+          <strong>TypeScript</strong>, <strong>JavaScript</strong>, and <strong>SQL</strong>. Experienced in building
           scalable and responsive web applications, developing reusable UI components, integrating RESTful APIs,
           optimizing application performance, and implementing secure business workflows.
         </p>
@@ -108,11 +107,6 @@
             <span class="material-symbols-outlined">link</span>
             <span>linkedin.com/in/harini711</span>
           </a>
-
-          <div class="chip-item">
-            <span class="material-symbols-outlined">location_on</span>
-            <span>Tamil Nadu, India</span>
-          </div>
         </div>
 
         <!-- Call to actions -->
@@ -121,18 +115,18 @@
             <span class="material-symbols-outlined">work</span>
             <span>Explore Enterprise Projects</span>
           </button>
-          <button class="btn btn-outline btn-lg" (click)="scrollTo('interactive-showcase')">
-            <span class="material-symbols-outlined">layers</span>
-            <span>Try Interactive Demos</span>
+          <button class="btn btn-outline btn-lg" (click)="scrollTo('skills')">
+            <span class="material-symbols-outlined">code</span>
+            <span>View Technical Skills</span>
           </button>
         </div>
       </div>
 
-      <!-- KPI Metrics Grid (Modeled after iCUE telemetry cards) -->
+      <!-- KPI Metrics Grid -->
       <div class="hero-metrics-card">
         <div class="metrics-header">
           <span class="material-symbols-outlined">insights</span>
-          <span>Verified Production Impact</span>
+          <span>Key Career Highlights</span>
         </div>
         
         <div class="metrics-grid">
@@ -180,7 +174,7 @@
         <span class="section-tag">Enterprise Portfolio</span>
         <h2 class="section-title">Work Experience & Major Projects</h2>
         <p class="section-desc">
-          Professional experience as <strong>Software Engineer I at Bizmetric</strong> (Aug 2024 - Present),
+          Professional experience as <strong>Software Engineer I at Bizmetric Private Limited</strong> (Aug 2024 – Present),
           delivering service-based oilfield platforms, product-based HR portals, and automated tooling.
         </p>
       </div>
@@ -195,7 +189,7 @@
                                              [class.badge-auto]="project.category === 'Automation'">
                   {{ project.category }} Project
                 </span>
-                <span class="company-badge">{{ project.company }} • {{ project.duration }}</span>
+                <span class="company-badge">{{ project.duration }}</span>
               </div>
               <div class="project-icon-box">
                 <span class="material-symbols-outlined">{{ project.icon }}</span>
@@ -241,223 +235,6 @@
             </div>
           </div>
         }
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================
-       INTERACTIVE UI SHOWCASE (iCUE & ENTERPRISE SIMULATION)
-       ======================================================== -->
-  <section id="interactive-showcase" class="section showcase-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Interactive Component Lab</span>
-        <h2 class="section-title">Live Reusable UI Components</h2>
-        <p class="section-desc">
-          Test interactive prototypes modeled directly after the 35+ components and enterprise modules
-          developed in Angular and React (Oilfield Asset Monitoring, Dynamic Forms, and HRMS Workflow).
-        </p>
-      </div>
-
-      <!-- Showcase Tabs -->
-      <div class="showcase-container">
-        <div class="showcase-tabs no-print">
-          <button class="tab-btn" [class.active]="activeDemoTab() === 'anomalies'" (click)="activeDemoTab.set('anomalies')">
-            <span class="material-symbols-outlined">warning</span>
-            <span>Oilfield Anomaly Monitor (iCUE)</span>
-          </button>
-          <button class="tab-btn" [class.active]="activeDemoTab() === 'forms'" (click)="activeDemoTab.set('forms')">
-            <span class="material-symbols-outlined">dynamic_form</span>
-            <span>Dynamic Validation Form</span>
-          </button>
-          <button class="tab-btn" [class.active]="activeDemoTab() === 'workflow'" (click)="activeDemoTab.set('workflow')">
-            <span class="material-symbols-outlined">account_tree</span>
-            <span>HRMS Approval Workflow</span>
-          </button>
-        </div>
-
-        <div class="showcase-body">
-          <!-- DEMO 1: ANOMALY MONITOR -->
-          @if (activeDemoTab() === 'anomalies') {
-            <div class="demo-pane">
-              <div class="demo-header-bar">
-                <div class="demo-title-group">
-                  <span class="demo-title">Offshore Asset Telemetry & Anomaly Tracker</span>
-                  <span class="demo-subtitle">Multi-level component visualizing critical subsea sensors and anomaly states</span>
-                </div>
-                
-                <!-- Filter Pills -->
-                <div class="filter-pills">
-                  <button class="filter-pill" [class.active]="anomaliesFilter() === 'All'" (click)="setAnomalyFilter('All')">
-                    All ({{ anomalies().length }})
-                  </button>
-                  <button class="filter-pill" [class.active]="anomaliesFilter() === 'Critical'" (click)="setAnomalyFilter('Critical')">
-                    Critical
-                  </button>
-                  <button class="filter-pill" [class.active]="anomaliesFilter() === 'Warning'" (click)="setAnomalyFilter('Warning')">
-                    Warning
-                  </button>
-                  <button class="filter-pill" [class.active]="anomaliesFilter() === 'Normal'" (click)="setAnomalyFilter('Normal')">
-                    Normal
-                  </button>
-                </div>
-              </div>
-
-              <!-- Hierarchy Breadcrumb -->
-              <div class="asset-breadcrumb">
-                <span class="crumb"><span class="material-symbols-outlined">domain</span> Gulf of Mexico Asset Block</span>
-                <span class="separator">/</span>
-                <span class="crumb"><span class="material-symbols-outlined">foundation</span> Tension Leg Platform Alpha-1</span>
-                <span class="separator">/</span>
-                <span class="crumb current"><span class="material-symbols-outlined">sensors</span> Subsea Riser Array 04</span>
-              </div>
-
-              <!-- Anomalies List -->
-              <div class="anomaly-cards-grid">
-                @for (item of filteredAnomalies(); track item.id) {
-                  <div class="anomaly-card" [class.severity-critical]="item.severity === 'Critical'"
-                                            [class.severity-warning]="item.severity === 'Warning'"
-                                            [class.severity-normal]="item.severity === 'Normal'">
-                    <div class="anomaly-top">
-                      <span class="anomaly-tag">{{ item.id }}</span>
-                      <span class="severity-badge" [class.critical]="item.severity === 'Critical'"
-                                                   [class.warning]="item.severity === 'Warning'"
-                                                   [class.normal]="item.severity === 'Normal'">
-                        {{ item.severity }}
-                      </span>
-                    </div>
-
-                    <div class="anomaly-asset-name">{{ item.assetName }}</div>
-                    <div class="anomaly-asset-id">Asset Tag: <code>{{ item.assetId }}</code></div>
-
-                    <div class="anomaly-metric-box">
-                      <div class="metric-name">{{ item.metric }}</div>
-                      <div class="metric-val">{{ item.value }}</div>
-                    </div>
-
-                    <div class="anomaly-footer">
-                      <span class="timestamp">Updated {{ item.timestamp }}</span>
-                      <button class="btn btn-sm" [class.btn-outline]="item.status === 'Open'" [class.btn-mint]="item.status !== 'Open'" (click)="acknowledgeAnomaly(item.id)">
-                        <span class="material-symbols-outlined">{{ item.status === 'Open' ? 'notifications_active' : 'task_alt' }}</span>
-                        <span>{{ item.status === 'Open' ? 'Acknowledge' : 'Resolved' }}</span>
-                      </button>
-                    </div>
-                  </div>
-                }
-              </div>
-            </div>
-          }
-
-          <!-- DEMO 2: DYNAMIC FORM VALIDATION -->
-          @if (activeDemoTab() === 'forms') {
-            <div class="demo-pane">
-              <div class="demo-header-bar">
-                <div class="demo-title-group">
-                  <span class="demo-title">Asset Inventory & Inspection Validation Form</span>
-                  <span class="demo-subtitle">Simulates the dynamic schema-driven form validation implemented in Angular</span>
-                </div>
-              </div>
-
-              @if (formValidationMessage()) {
-                <div class="alert-box" [class.alert-success]="formValidationMessage()?.includes('passed')"
-                                       [class.alert-warn]="formValidationMessage()?.includes('Warning')">
-                  {{ formValidationMessage() }}
-                </div>
-              }
-
-              <div class="form-grid">
-                <div class="form-group">
-                  <label class="form-label">Asset Identifier *</label>
-                  <input type="text" class="form-input" [(ngModel)]="inspectionForm.assetTag">
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label">Component Category</label>
-                  <select class="form-select" [(ngModel)]="inspectionForm.componentType">
-                    <option value="Flexible Riser Joint">Flexible Riser Joint</option>
-                    <option value="Subsea Manifold Valve">Subsea Manifold Valve</option>
-                    <option value="Topside Separator">Topside Separator</option>
-                    <option value="Hull Ballast Pipe">Hull Ballast Pipe</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label">Inspection Reading (mm wall thickness) *</label>
-                  <input type="number" step="0.1" class="form-input" [(ngModel)]="inspectionForm.readingValue">
-                  <span class="input-hint">Threshold tolerance: Minimum 20.0 mm</span>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label">Verified Lead Inspector</label>
-                  <input type="text" class="form-input" [(ngModel)]="inspectionForm.inspector" readonly>
-                </div>
-
-                <div class="form-group full-width">
-                  <label class="form-label">Inspection Notes & Anomaly Observations</label>
-                  <textarea class="form-textarea" rows="2" [(ngModel)]="inspectionForm.notes"></textarea>
-                </div>
-              </div>
-
-              <div class="demo-action-bar">
-                <button class="btn btn-primary" (click)="validateInspection()">
-                  <span class="material-symbols-outlined">rule</span>
-                  <span>Validate & Submit Inspection</span>
-                </button>
-              </div>
-            </div>
-          }
-
-          <!-- DEMO 3: HRMS WORKFLOW STEPPER -->
-          @if (activeDemoTab() === 'workflow') {
-            <div class="demo-pane">
-              <div class="demo-header-bar">
-                <div class="demo-title-group">
-                  <span class="demo-title">HRMS Leave & Onboarding Approval Stepper</span>
-                  <span class="demo-subtitle">Multi-tier role approval workflow built for the HR Management platform</span>
-                </div>
-              </div>
-
-              <div class="workflow-details-card">
-                <div class="wf-row">
-                  <span class="wf-label">Applicant:</span>
-                  <span class="wf-val">{{ leaveWorkflow().applicant }}</span>
-                  <span class="wf-label">Request Type:</span>
-                  <span class="wf-val">{{ leaveWorkflow().type }}</span>
-                  <span class="wf-label">Duration:</span>
-                  <span class="wf-val">{{ leaveWorkflow().duration }}</span>
-                </div>
-              </div>
-
-              <!-- Stepper UI -->
-              <div class="stepper-container">
-                @for (step of leaveWorkflow().steps; track step.label; let i = $index) {
-                  <div class="step-item" [class.step-completed]="step.status === 'completed'"
-                                         [class.step-current]="step.status === 'current'"
-                                         [class.step-pending]="step.status === 'pending'">
-                    <div class="step-circle">
-                      @if (step.status === 'completed') {
-                        <span class="material-symbols-outlined">check</span>
-                      } @else {
-                        <span>{{ i + 1 }}</span>
-                      }
-                    </div>
-                    <div class="step-meta">
-                      <div class="step-name">{{ step.label }}</div>
-                      <div class="step-role">{{ step.role }}</div>
-                    </div>
-                  </div>
-                }
-              </div>
-
-              <div class="demo-action-bar">
-                <button class="btn btn-primary" (click)="advanceWorkflow()">
-                  <span class="material-symbols-outlined">fast_forward</span>
-                  <span>Advance Workflow Step (Simulate)</span>
-                </button>
-              </div>
-            </div>
-          }
-        </div>
       </div>
     </div>
   </section>
@@ -529,7 +306,7 @@
             <h3 class="edu-degree">Bachelor of Engineering (B.E.)</h3>
             <div class="edu-major">Computer Science and Engineering</div>
             <div class="edu-institution">
-              Avinashilingam Institute For Home Science And Higher Education For Women, Coimbatore, Tamil Nadu
+              Avinashilingam Institute for Home Science and Higher Education for Women, Coimbatore, Tamil Nadu.
             </div>
             <p class="edu-desc">
               Strong foundation in Data Structures, Algorithms, Web Technologies, Database Management Systems,
@@ -544,16 +321,16 @@
             <span class="material-symbols-outlined">emoji_events</span>
           </div>
           <div class="edu-content">
-            <div class="edu-period">Bizmetric • 2024 - 2025</div>
+            <div class="edu-period">Bizmetric Private Limited • Aug 2024 – Present</div>
             <h3 class="edu-degree">Spot Award Recipient</h3>
-            <div class="edu-major">Bizmetric Technologies</div>
+            <div class="edu-major">Bizmetric Private Limited</div>
             <p class="edu-desc">
               Received the prestigious <strong>Spot Award</strong> for demonstrating strong ownership, exceptional
               troubleshooting capabilities, and delivering high-quality project contributions in enterprise production deliverables.
             </p>
             <div class="recognition-extra">
               <span class="material-symbols-outlined">groups</span>
-              <span>Recognized for active participation in organizational events and team engagement initiatives.</span>
+              <span>Recognized for active participation in and organization of various events and team engagement initiatives.</span>
             </div>
           </div>
         </div>
@@ -619,16 +396,6 @@
                 </a>
               </div>
             </div>
-
-            <div class="method-item">
-              <div class="method-icon">
-                <span class="material-symbols-outlined">home_pin</span>
-              </div>
-              <div class="method-details">
-                <div class="method-label">Location</div>
-                <div class="method-val">Coimbatore / Tamil Nadu, India</div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -680,7 +447,7 @@
         <div>
           <span class="modal-tag">{{ selectedProject()?.category }} Project</span>
           <h3 class="modal-title">{{ selectedProject()?.title }}</h3>
-          <div class="modal-meta">{{ selectedProject()?.company }} • {{ selectedProject()?.duration }}</div>
+          <div class="modal-meta">{{ selectedProject()?.duration }}</div>
         </div>
         <button class="modal-close-btn" (click)="closeProjectModal()">
           <span class="material-symbols-outlined">close</span>
@@ -716,12 +483,19 @@
      PRINT-ONLY RESUME FORMATTER (Triggered by window.print())
      ======================================================== -->
 <div class="print-only-resume">
-  <div class="print-header">
+  <table class="print-page-table">
+    <thead>
+      <tr><td><div class="print-page-spacer"></div></td></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="print-page-cell">
+          <div class="print-header">
     <h1 class="print-name">Harini Prabhu</h1>
-    <div class="print-subhead">Full Stack Developer with 2 years of experience</div>
+    <div class="print-subhead">Full Stack Developer with 2+ years of experience</div>
     <p class="print-summary">
-      Full Stack Developer with 2 years of experience in designing, developing, and maintaining enterprise web applications
-      using Angular, React.js, Node.js, TypeScript, JavaScript, and MySQL. Experienced in building scalable and responsive
+      Full Stack Developer with 2+ years of experience in designing, developing, and maintaining enterprise web applications
+      using Angular, React.js, Node.js, TypeScript, JavaScript, and SQL. Experienced in building scalable and responsive
       web applications, developing reusable UI components, integrating RESTful APIs, optimizing application performance,
       and implementing secure business workflows. Proven track record of developing 35+ reusable UI components, resolving
       100+ production issues, improving application performance by 25%, and delivering high-quality solutions in Agile environments.
@@ -737,36 +511,19 @@
     <h2 class="print-sec-title">Skillset</h2>
     <div class="print-skill-grid">
       <div><strong>Frontend:</strong> Angular, React.js, TypeScript, HTML, CSS, Angular Material</div>
-      <div><strong>Backend:</strong> Nodejs, REST API Integration</div>
-      <div><strong>Database:</strong> MySQL</div>
+      <div><strong>Backend:</strong> Node.js, REST API Integration</div>
       <div><strong>Tools:</strong> Git, GitHub</div>
-      <div><strong>Others:</strong> Python basics</div>
+      <div>Python basics.</div>
     </div>
   </div>
 
   <div class="print-section">
     <h2 class="print-sec-title">Work Experience</h2>
     <div class="print-job">
-      <div class="print-job-title">Software Engineer I @ Bizmetric (Aug 2024 - Present)</div>
+      <div class="print-job-title">Software Engineer I, Bizmetric Private Limited | Aug 2024 – Present</div>
 
       <div class="print-project">
-        <strong>Project: HR Management Application (Product-Based Project)</strong><br>
-        <em>Technologies: React.js, JavaScript, Node.js, REST APIs</em>
-        <ul>
-          <li>Developed 5+ reusable React.js components for HR management workflows.</li>
-          <li>Implemented secure employee authentication and login functionality.</li>
-          <li>Built Leave Management modules for leave application, approval, and tracking.</li>
-          <li>Developed Company Policies module for centralized access to organizational documents.</li>
-          <li>Implemented Candidate Onboarding functionality for collecting and managing employee documents.</li>
-          <li>Built Background Verification workflows to track verification status and approval processes.</li>
-          <li>Integrated RESTful APIs for employee, leave, onboarding, and verification modules.</li>
-          <li>Improved UI responsiveness and application performance through component optimization.</li>
-          <li>Collaborated with backend developers to implement end-to-end business requirements.</li>
-        </ul>
-      </div>
-
-      <div class="print-project">
-        <strong>Project: Oilfield Asset Monitoring System (Service-Based Project)</strong><br>
+        <strong>Project: Oilfield Asset Monitoring System (Service-Based Project) | Jan 2025 – Present</strong><br>
         <em>Technologies: Angular, TypeScript, Node.js, MySQL</em>
         <ul>
           <li>Developed 20+ reusable Angular components for asset monitoring, anomaly management, inventory tracking, and critical location visualization.</li>
@@ -782,7 +539,23 @@
       </div>
 
       <div class="print-project">
-        <strong>Project: Staff Maintenance / Management Application (Product-Based Project)</strong><br>
+        <strong>Project: HR Management Application (Product-Based Project) | Mar 2026 – Jun 2026</strong><br>
+        <em>Technologies: React.js, JavaScript, Node.js, REST APIs</em>
+        <ul>
+          <li>Developed 5+ reusable React.js components for HR management workflows.</li>
+          <li>Implemented secure employee authentication and login functionality.</li>
+          <li>Built Leave Management modules for leave application, approval, and tracking.</li>
+          <li>Developed Company Policies module for centralized access to organizational documents.</li>
+          <li>Implemented Candidate Onboarding functionality for collecting and managing employee documents.</li>
+          <li>Built Background Verification workflows to track verification status and approval processes.</li>
+          <li>Integrated RESTful APIs for employee, leave, onboarding, and verification modules.</li>
+          <li>Improved UI responsiveness and application performance through component optimization.</li>
+          <li>Collaborated with backend developers to implement end-to-end business requirements.</li>
+        </ul>
+      </div>
+
+      <div class="print-project">
+        <strong>Project: Staff Maintenance / Management Application (Product-Based Project) | Sep 2024 – Dec 2024</strong><br>
         <em>Technologies: Angular, TypeScript</em>
         <ul>
           <li>Developed Angular modules for staff maintenance and employee management.</li>
@@ -795,7 +568,7 @@
       </div>
 
       <div class="print-project">
-        <strong>Project: Automation & Configuration</strong><br>
+        <strong>Project: Automation & Configuration | Aug 2024 – Dec 2024</strong><br>
         <em>Technologies: Python, JavaScript</em>
         <ul>
           <li>Developed Python automation scripts for Oracle BICC job scheduling and validation.</li>
@@ -811,38 +584,21 @@
   <div class="print-section">
     <h2 class="print-sec-title">Education</h2>
     <div><strong>Bachelor of Engineering - Computer Science and Engineering (2019 – 2023)</strong></div>
-    <div>Avinashilingam Institute For Home Science And Higher Education For Women, Coimbatore, Tamil Nadu.</div>
+    <div>Avinashilingam Institute for Home Science and Higher Education for Women, Coimbatore, Tamil Nadu.</div>
   </div>
 
   <div class="print-section">
     <h2 class="print-sec-title">Achievement & Recognition</h2>
     <ul>
       <li>Received the <strong>Spot Award</strong> for demonstrating strong ownership and delivering high-quality project contributions.</li>
-      <li>Recognized for active participation in organizational events and team engagement initiatives.</li>
+      <li>Recognized for active participation in and organization of various events and team engagement initiatives.</li>
     </ul>
   </div>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td><div class="print-page-spacer"></div></td></tr>
+    </tfoot>
+  </table>
 </div>
-
-<!-- ========================================================
-     FOOTER
-     ======================================================== -->
-<footer class="app-footer no-print">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <div class="footer-brand">Harini Prabhu • Portfolio</div>
-      <div class="footer-note">Built with Angular 20, Angular Material & TypeScript. Inspired by the iCUE Master Apps design suite.</div>
-    </div>
-
-    <div class="footer-right">
-      <div class="netlify-badge">
-        <span class="status-dot"></span>
-        <span>Deployed with Netlify CI/CD</span>
-      </div>
-      <div class="footer-links">
-        <a href="mailto:harini.bharath711@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/harini711" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a (click)="scrollTo('hero')">Back to top ↑</a>
-      </div>
-    </div>
-  </div>
-</footer>

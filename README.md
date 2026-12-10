@@ -1,6 +1,6 @@
 # Harini Prabhu - Full Stack Developer Portfolio
 
-Enterprise Portfolio Website built with **Angular 20**, **Angular Material**, **TypeScript**, and **SCSS**, modeled after the **iCUE Master Apps** architecture.
+Enterprise Portfolio Website built with **Angular 20**, **Angular Material**, **TypeScript**, and **SCSS**.
 
 ## 🚀 Live Demo & Netlify Deployment
 
@@ -47,18 +47,14 @@ npm run build
 
 ## 🛠️ Features Included
 
-- **iCUE Master Apps Design System**: Deep Navy, Ocean Azure, and Mint Green accents matching enterprise asset monitoring portals.
+- **Enterprise Design System**: Clean modern layout with Ocean Azure and Mint Green accents and responsive light/dark themes.
 - **Enterprise Project Deep-Dives**:
-  - Oilfield Asset Monitoring System (iCUE)
+  - Oilfield Asset Monitoring System
   - HR Management Application
   - Staff Maintenance & Administration Platform
   - Automation & Configuration Suite
-- **Interactive Component Lab**:
-  - Offshore Anomaly & Telemetry Monitor with filtering & state toggles
-  - Dynamic Form Validation component with real-time schema checks
-  - HRMS Leave & Onboarding Multi-Tier Approval Stepper
-- **Skills Radar & Progress Bars**: Angular, React.js, TypeScript, Node.js, MySQL, Python, and Git.
-- **Spot Award Recognition & Education**: Avinashilingam Institute (B.E. CSE) & Bizmetric Spot Award.
-- **One-Click Download / Print Resume**: Generates an exact, clean print-optimized version of your CV matching standard ATS formatting.
-- **Dark / Light Theme Toggle**: Seamless persistent mode switching.
-- **Direct Contact & Mailto Trigger**: Instant email client launcher and copy-to-clipboard pills.
+- **Skills Matrix & Progress Bars**: Angular, React.js, TypeScript, Node.js, SQL/MySQL, Python, and Git.
+- **Spot Award Recognition & Education**: Avinashilingam Institute (B.E. CSE) & Bizmetric Private Limited Spot Award.
+- **One-Click Download / Print Resume**: Generates a clean print-optimized CV matching standard ATS formatting without browser header/footer clutter.
+- **Dark / Light Theme Toggle**: Seamless mode switching.
+- **Direct Contact & Mailto Trigger**: Instant email client launcher and copy-to-clipboard buttons.

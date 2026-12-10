@@ -1,4 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -22,17 +22,6 @@ export interface SkillCategory {
   skills: { name: string; level: number; tag?: string }[];
 }
 
-export interface AnomalyItem {
-  id: string;
-  assetId: string;
-  assetName: string;
-  severity: 'Critical' | 'Warning' | 'Normal';
-  metric: string;
-  value: string;
-  status: 'Open' | 'Acknowledged' | 'Resolved';
-  timestamp: string;
-}
-
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -47,9 +36,6 @@ export class App {
   // Active navigation section
   activeSection = signal<string>('hero');
 
-  // Active interactive demo tab
-  activeDemoTab = signal<'anomalies' | 'forms' | 'workflow'>('anomalies');
-
   // Selected project for modal or detail view
   selectedProject = signal<Project | null>(null);
 
@@ -63,100 +49,16 @@ export class App {
   contactSubmitted = signal<boolean>(false);
   copyFeedback = signal<string | null>(null);
 
-  // Interactive Demo 1: Anomaly State
-  anomaliesFilter = signal<'All' | 'Critical' | 'Warning' | 'Normal'>('All');
-  anomalies = signal<AnomalyItem[]>([
-    {
-      id: 'ANM-1042',
-      assetId: 'RISER-04-SE',
-      assetName: 'Deepwater Top Tension Riser',
-      severity: 'Critical',
-      metric: 'Strain Gauge Stress',
-      value: '428 MPa (+24% above limit)',
-      status: 'Open',
-      timestamp: '10 mins ago'
-    },
-    {
-      id: 'ANM-1043',
-      assetId: 'PLT-GOM-A1',
-      assetName: 'Main Subsea Manifold A1',
-      severity: 'Warning',
-      metric: 'Hydraulic Pressure Variance',
-      value: '3,120 PSI (Threshold: 3,000 PSI)',
-      status: 'Acknowledged',
-      timestamp: '35 mins ago'
-    },
-    {
-      id: 'ANM-1044',
-      assetId: 'INSP-TUB-88',
-      assetName: 'Wall Thickness Sensor 88',
-      severity: 'Warning',
-      metric: 'Corrosion Rate',
-      value: '0.42 mm/yr (Warning level)',
-      status: 'Open',
-      timestamp: '2 hours ago'
-    },
-    {
-      id: 'ANM-1045',
-      assetId: 'VALVE-SS-02',
-      assetName: 'Subsea Isolation Valve #2',
-      severity: 'Normal',
-      metric: 'Actuation Cycle Time',
-      value: '4.8s (Nominal: 5.0s)',
-      status: 'Resolved',
-      timestamp: '4 hours ago'
-    }
-  ]);
-
-  filteredAnomalies = computed(() => {
-    const filter = this.anomaliesFilter();
-    const list = this.anomalies();
-    if (filter === 'All') return list;
-    return list.filter(a => a.severity === filter);
-  });
-
-  // Interactive Demo 2: Dynamic Form State
-  inspectionForm = {
-    assetTag: 'AST-7829-GOM',
-    componentType: 'Flexible Riser Joint',
-    inspectionType: 'Ultrasonic Wall Thickness',
-    readingValue: 24.8,
-    inspector: 'Harini Prabhu',
-    passCriteria: true,
-    notes: 'No abnormal pitting observed during routine scan.'
-  };
-  formValidationMessage = signal<string | null>(null);
-
-  // Interactive Demo 3: Workflow Stepper State
-  leaveWorkflow = signal<{
-    applicant: string;
-    type: string;
-    duration: string;
-    currentStep: number;
-    steps: { label: string; role: string; status: 'completed' | 'current' | 'pending' }[];
-  }>({
-    applicant: 'Harini Prabhu',
-    type: 'Earned Leave',
-    duration: '2 Days (Dec 12 - Dec 13)',
-    currentStep: 2,
-    steps: [
-      { label: 'Leave Applied', role: 'Employee', status: 'completed' },
-      { label: 'Manager Review', role: 'Engineering Lead', status: 'completed' },
-      { label: 'HR Verification', role: 'HR Operations', status: 'current' },
-      { label: 'Approved & Logged', role: 'HRMS System', status: 'pending' }
-    ]
-  });
-
   // Work Projects Data (from resume)
   projects: Project[] = [
     {
       id: 'oilfield-monitoring',
-      title: 'Oilfield Asset Monitoring System (iCUE)',
+      title: 'Oilfield Asset Monitoring System',
       category: 'Service-Based',
-      company: 'Bizmetric',
-      duration: 'Aug 2024 - Present',
+      company: 'Bizmetric Private Limited',
+      duration: 'Jan 2025 – Present',
       technologies: ['Angular', 'TypeScript', 'Node.js', 'MySQL', 'Angular Material', 'RxJS', 'REST APIs'],
-      summary: 'Mission-critical offshore engineering platform for asset monitoring, anomaly tracking, equipment inventory, and multi-level riser visualization.',
+      summary: 'Enterprise asset monitoring platform for real-time tracking, anomaly management, equipment inventory, and critical location visualization.',
       metrics: [
         '20+ Reusable Angular components developed',
         '25% Faster page load & API rendering',
@@ -165,7 +67,7 @@ export class App {
       responsibilities: [
         'Developed 20+ reusable Angular components for real-time asset monitoring, anomaly management, inventory tracking, and critical location visualization.',
         'Designed responsive dashboards using Angular Material to improve user experience across desktop and mobile devices.',
-        'Implemented hierarchical navigation enabling users to drill down through multiple asset levels (Platform → Riser → Sensor).',
+        'Implemented hierarchical navigation enabling users to drill down through multiple asset levels.',
         'Built dynamic forms with validations for inventory and anomaly management.',
         'Integrated RESTful APIs for seamless retrieval and updating of asset information.',
         'Optimized UI rendering and API interactions, contributing to approximately 25% faster page load performance.',
@@ -180,8 +82,8 @@ export class App {
       id: 'hr-management',
       title: 'HR Management Application',
       category: 'Product-Based',
-      company: 'Bizmetric',
-      duration: 'Aug 2024 - Present',
+      company: 'Bizmetric Private Limited',
+      duration: 'Mar 2026 – Jun 2026',
       technologies: ['React.js', 'JavaScript', 'Node.js', 'REST APIs', 'CSS3'],
       summary: 'Enterprise HRMS portal managing employee authentication, leave cycles, candidate onboarding, and document verification workflows.',
       metrics: [
@@ -207,8 +109,8 @@ export class App {
       id: 'staff-management',
       title: 'Staff Maintenance / Management Application',
       category: 'Product-Based',
-      company: 'Bizmetric',
-      duration: 'Aug 2024 - Present',
+      company: 'Bizmetric Private Limited',
+      duration: 'Sep 2024 – Dec 2024',
       technologies: ['Angular', 'TypeScript', 'REST APIs', 'SCSS'],
       summary: 'Streamlined staff administration and directory platform with role-based permission control and automated approval workflows.',
       metrics: [
@@ -231,8 +133,8 @@ export class App {
       id: 'automation-configuration',
       title: 'Automation & Configuration Suite',
       category: 'Automation',
-      company: 'Bizmetric',
-      duration: 'Aug 2024 - Present',
+      company: 'Bizmetric Private Limited',
+      duration: 'Aug 2024 – Dec 2024',
       technologies: ['Python', 'JavaScript', 'Oracle BICC', 'YAML', 'Shell'],
       summary: 'Automated data pipeline utilities and dynamic configuration generators reducing manual repetitive operational tasks.',
       metrics: [
@@ -281,7 +183,7 @@ export class App {
       name: 'Database & Data',
       icon: 'database',
       skills: [
-        { name: 'MySQL', level: 85, tag: 'Relational DB' },
+        { name: 'SQL & MySQL', level: 85, tag: 'Relational DB' },
         { name: 'Database Queries & CRUD', level: 88 },
         { name: 'Data Modeling', level: 82 }
       ]
@@ -331,48 +233,6 @@ export class App {
   // Print resume
   printResume(): void {
     window.print();
-  }
-
-  // Interactive Demo 1 Actions
-  setAnomalyFilter(filter: 'All' | 'Critical' | 'Warning' | 'Normal'): void {
-    this.anomaliesFilter.set(filter);
-  }
-
-  acknowledgeAnomaly(id: string): void {
-    this.anomalies.update(items =>
-      items.map(item =>
-        item.id === id
-          ? { ...item, status: item.status === 'Open' ? 'Acknowledged' : 'Resolved' }
-          : item
-      )
-    );
-  }
-
-  // Interactive Demo 2 Form Validate
-  validateInspection(): void {
-    if (this.inspectionForm.readingValue < 20) {
-      this.formValidationMessage.set('⚠️ Warning: Reading is below the 20mm critical tolerance threshold!');
-    } else {
-      this.formValidationMessage.set('✅ Validation passed: Equipment integrity verified within normal parameters.');
-    }
-    setTimeout(() => this.formValidationMessage.set(null), 4000);
-  }
-
-  // Interactive Demo 3 Workflow Step
-  advanceWorkflow(): void {
-    this.leaveWorkflow.update(wf => {
-      const nextStep = (wf.currentStep + 1) % (wf.steps.length + 1);
-      const updatedSteps = wf.steps.map((s, idx) => {
-        if (idx < nextStep) return { ...s, status: 'completed' as const };
-        if (idx === nextStep) return { ...s, status: 'current' as const };
-        return { ...s, status: 'pending' as const };
-      });
-      return {
-        ...wf,
-        currentStep: nextStep,
-        steps: updatedSteps
-      };
-    });
   }
 
   // Contact form submit

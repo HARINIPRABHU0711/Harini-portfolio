@@ -1,4 +1,4 @@
-/* Modern Enterprise Styles - Inspired by iCUE Master Apps Suite */
+/* Modern Enterprise Dashboard Styles */
 @use '@angular/material' as mat;
 
 :root {
@@ -158,6 +158,11 @@ a {
 }
 
 /* Print styles for Resume Export */
+@page {
+  size: auto;
+  margin: 0;
+}
+
 @media print {
   header, footer, .no-print, .interactive-controls {
     display: none !important;
