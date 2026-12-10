@@ -1,0 +1,604 @@
+<!-- ========================================================
+     ENTERPRISE SUITE HEADER & NAVIGATION
+     ======================================================== -->
+<header class="app-header no-print">
+  <div class="header-inner container">
+    <!-- Brand / Identifier -->
+    <div class="brand-group" (click)="scrollTo('hero')">
+      <div class="brand-avatar">HP</div>
+      <div class="brand-info">
+        <div class="brand-title">
+          <span>Harini Prabhu</span>
+          <span class="status-indicator" title="Available for opportunities">
+            <span class="status-dot"></span>
+            <span class="status-text">Available</span>
+          </span>
+        </div>
+        <div class="brand-subtitle">Full Stack Developer • Enterprise Angular & React</div>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links">
+      <a class="nav-item" (click)="scrollTo('hero')">Overview</a>
+      <a class="nav-item" (click)="scrollTo('projects')">Experience & Projects</a>
+      <a class="nav-item" (click)="scrollTo('skills')">Skills Matrix</a>
+      <a class="nav-item" (click)="scrollTo('education')">Education & Honors</a>
+      <a class="nav-item" (click)="scrollTo('contact')">Contact</a>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <!-- Dark/Light Theme Toggle -->
+      <button class="icon-btn" (click)="toggleTheme()" [title]="isDarkMode() ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+        <span class="material-symbols-outlined">{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</span>
+      </button>
+
+      <!-- Print Resume Button -->
+      <button class="btn btn-secondary" (click)="printResume()" title="Print or save as PDF">
+        <span class="material-symbols-outlined">print</span>
+        <span>Download CV</span>
+      </button>
+
+      <!-- Contact CTA -->
+      <button class="btn btn-primary" (click)="scrollTo('contact')">
+        <span class="material-symbols-outlined">mail</span>
+        <span>Hire Me</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Toast Feedback -->
+@if (copyFeedback()) {
+  <div class="toast-feedback no-print">
+    <span class="material-symbols-outlined">check_circle</span>
+    <span>{{ copyFeedback() }}</span>
+  </div>
+}
+
+<main class="page-content">
+  <!-- ========================================================
+       HERO / PROFILE SUMMARY & IMPACT METRICS
+       ======================================================== -->
+  <section id="hero" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge-row">
+          <span class="badge badge-blue">
+            <span class="material-symbols-outlined">terminal</span>
+            Full Stack Developer (2+ Years Experience)
+          </span>
+          <span class="badge badge-mint">
+            <span class="material-symbols-outlined">verified</span>
+            Spot Award Recipient &#64; Bizmetric Private Limited
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          Engineering Scalable <br/>
+          <span class="text-gradient">Enterprise Web Applications</span>
+        </h1>
+
+        <p class="hero-description">
+          Full Stack Developer with <strong>2+ years of experience</strong> in designing, developing, and maintaining
+          enterprise web applications using <strong>Angular</strong>, <strong>React.js</strong>, <strong>Node.js</strong>,
+          <strong>TypeScript</strong>, <strong>JavaScript</strong>, and <strong>SQL</strong>. Experienced in building
+          scalable and responsive web applications, developing reusable UI components, integrating RESTful APIs,
+          optimizing application performance, and implementing secure business workflows.
+        </p>
+
+        <!-- Quick Contacts & Social Badges -->
+        <div class="contact-chips">
+          <a class="chip-item" href="mailto:harini.bharath711@gmail.com" title="Send email">
+            <span class="material-symbols-outlined">alternate_email</span>
+            <span>harini.bharath711&#64;gmail.com</span>
+          </a>
+          <button class="chip-item" (click)="copyText('harini.bharath711@gmail.com', 'Email')">
+            <span class="material-symbols-outlined">content_copy</span>
+          </button>
+
+          <a class="chip-item" href="tel:+919944836550" title="Call">
+            <span class="material-symbols-outlined">call</span>
+            <span>+91-9944836550</span>
+          </a>
+
+          <a class="chip-item" href="https://www.linkedin.com/in/harini711" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-outlined">link</span>
+            <span>linkedin.com/in/harini711</span>
+          </a>
+        </div>
+
+        <!-- Call to actions -->
+        <div class="hero-cta-group no-print">
+          <button class="btn btn-primary btn-lg" (click)="scrollTo('projects')">
+            <span class="material-symbols-outlined">work</span>
+            <span>Explore Enterprise Projects</span>
+          </button>
+          <button class="btn btn-outline btn-lg" (click)="scrollTo('skills')">
+            <span class="material-symbols-outlined">code</span>
+            <span>View Technical Skills</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Metrics Grid -->
+      <div class="hero-metrics-card">
+        <div class="metrics-header">
+          <span class="material-symbols-outlined">insights</span>
+          <span>Key Career Highlights</span>
+        </div>
+        
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-number">35+</div>
+            <div class="metric-label">Reusable UI Components</div>
+            <div class="metric-sub">Built for asset monitoring, dashboards & HRMS</div>
+          </div>
+
+          <div class="metric-box highlight">
+            <div class="metric-number">25%</div>
+            <div class="metric-label">Performance Boost</div>
+            <div class="metric-sub">Faster page load through UI & API optimization</div>
+          </div>
+
+          <div class="metric-box">
+            <div class="metric-number">100+</div>
+            <div class="metric-label">Bugs & Issues Resolved</div>
+            <div class="metric-sub">Production stability & enterprise enhancement</div>
+          </div>
+
+          <div class="metric-box">
+            <div class="metric-number">40%</div>
+            <div class="metric-label">Manual Effort Saved</div>
+            <div class="metric-sub">Via Python BICC & YAML automation scripts</div>
+          </div>
+        </div>
+
+        <div class="metrics-footer">
+          <div class="award-pill">
+            <span class="material-symbols-outlined">military_tech</span>
+            <span><strong>Spot Award:</strong> Strong ownership & high-quality project contributions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       WORK EXPERIENCE & ENTERPRISE PROJECTS SECTION
+       ======================================================== -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Enterprise Portfolio</span>
+        <h2 class="section-title">Work Experience & Major Projects</h2>
+        <p class="section-desc">
+          Professional experience as <strong>Software Engineer I at Bizmetric Private Limited</strong> (Aug 2024 – Present),
+          delivering service-based oilfield platforms, product-based HR portals, and automated tooling.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        @for (project of projects; track project.id) {
+          <div class="project-card" [class.featured-card]="project.featured">
+            <div class="card-top">
+              <div class="project-badge-row">
+                <span class="category-badge" [class.badge-service]="project.category === 'Service-Based'"
+                                             [class.badge-product]="project.category === 'Product-Based'"
+                                             [class.badge-auto]="project.category === 'Automation'">
+                  {{ project.category }} Project
+                </span>
+                <span class="company-badge">{{ project.duration }}</span>
+              </div>
+              <div class="project-icon-box">
+                <span class="material-symbols-outlined">{{ project.icon }}</span>
+              </div>
+            </div>
+
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-summary">{{ project.summary }}</p>
+
+            <!-- Metrics row -->
+            <div class="project-metrics-row">
+              @for (metric of project.metrics; track metric) {
+                <span class="mini-metric">
+                  <span class="material-symbols-outlined">check</span>
+                  {{ metric }}
+                </span>
+              }
+            </div>
+
+            <!-- Technology Pills -->
+            <div class="tech-stack-row">
+              @for (tech of project.technologies; track tech) {
+                <span class="tech-tag">{{ tech }}</span>
+              }
+            </div>
+
+            <!-- Responsibilities List -->
+            <div class="responsibilities-list">
+              <div class="resp-heading">Key Technical Contributions:</div>
+              <ul>
+                @for (resp of project.responsibilities.slice(0, 4); track resp) {
+                  <li>{{ resp }}</li>
+                }
+              </ul>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="card-footer-actions">
+              <button class="btn btn-text" (click)="openProjectModal(project)">
+                <span>View Full Details & Responsibilities</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       TECHNICAL SKILLS MATRIX
+       ======================================================== -->
+  <section id="skills" class="section skills-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Competencies</span>
+        <h2 class="section-title">Technical Skills & Proficiency</h2>
+        <p class="section-desc">
+          Proficiencies honed across production enterprise platforms, large-scale UI component libraries,
+          RESTful microservices, and automated pipeline scripts.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        @for (category of skillCategories; track category.name) {
+          <div class="skill-category-card">
+            <div class="category-header">
+              <span class="material-symbols-outlined category-icon">{{ category.icon }}</span>
+              <h3 class="category-name">{{ category.name }}</h3>
+            </div>
+
+            <div class="skills-bars-list">
+              @for (skill of category.skills; track skill.name) {
+                <div class="skill-item">
+                  <div class="skill-label-row">
+                    <span class="skill-title">
+                      {{ skill.name }}
+                      @if (skill.tag) {
+                        <span class="skill-tag-pill">{{ skill.tag }}</span>
+                      }
+                    </span>
+                    <span class="skill-percent">{{ skill.level }}%</span>
+                  </div>
+                  <div class="progress-bar-track">
+                    <div class="progress-bar-fill" [style.width.%]="skill.level"></div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       EDUCATION & HONORS SECTION
+       ======================================================== -->
+  <section id="education" class="section education-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Academic & Industry Honors</span>
+        <h2 class="section-title">Education & Achievements</h2>
+      </div>
+
+      <div class="education-grid">
+        <!-- Education Card -->
+        <div class="edu-card">
+          <div class="edu-icon-box">
+            <span class="material-symbols-outlined">school</span>
+          </div>
+          <div class="edu-content">
+            <div class="edu-period">2019 – 2023</div>
+            <h3 class="edu-degree">Bachelor of Engineering (B.E.)</h3>
+            <div class="edu-major">Computer Science and Engineering</div>
+            <div class="edu-institution">
+              Avinashilingam Institute for Home Science and Higher Education for Women, Coimbatore, Tamil Nadu.
+            </div>
+            <p class="edu-desc">
+              Strong foundation in Data Structures, Algorithms, Web Technologies, Database Management Systems,
+              and Software Engineering principles.
+            </p>
+          </div>
+        </div>
+
+        <!-- Awards & Recognition Card -->
+        <div class="edu-card award-highlight-card">
+          <div class="edu-icon-box award-box">
+            <span class="material-symbols-outlined">emoji_events</span>
+          </div>
+          <div class="edu-content">
+            <div class="edu-period">Bizmetric Private Limited • Aug 2024 – Present</div>
+            <h3 class="edu-degree">Spot Award Recipient</h3>
+            <div class="edu-major">Bizmetric Private Limited</div>
+            <p class="edu-desc">
+              Received the prestigious <strong>Spot Award</strong> for demonstrating strong ownership, exceptional
+              troubleshooting capabilities, and delivering high-quality project contributions in enterprise production deliverables.
+            </p>
+            <div class="recognition-extra">
+              <span class="material-symbols-outlined">groups</span>
+              <span>Recognized for active participation in and organization of various events and team engagement initiatives.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       CONTACT & INQUIRY SECTION
+       ======================================================== -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Connect with Harini Prabhu</h2>
+        <p class="section-desc">
+          Interested in full stack engineering, Angular / React frontend roles, or scalable enterprise web development?
+          Feel free to reach out directly.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Direct Contact Details -->
+        <div class="contact-info-card">
+          <h3 class="card-headline">Direct Contact Information</h3>
+          <p class="card-subtext">Quick response time across professional channels.</p>
+
+          <div class="contact-method-list">
+            <div class="method-item">
+              <div class="method-icon">
+                <span class="material-symbols-outlined">mail</span>
+              </div>
+              <div class="method-details">
+                <div class="method-label">Email Address</div>
+                <a href="mailto:harini.bharath711@gmail.com" class="method-val">harini.bharath711&#64;gmail.com</a>
+              </div>
+              <button class="copy-small-btn" (click)="copyText('harini.bharath711@gmail.com', 'Email')">
+                <span class="material-symbols-outlined">content_copy</span>
+              </button>
+            </div>
+
+            <div class="method-item">
+              <div class="method-icon">
+                <span class="material-symbols-outlined">phone_iphone</span>
+              </div>
+              <div class="method-details">
+                <div class="method-label">Phone & WhatsApp</div>
+                <a href="tel:+919944836550" class="method-val">+91-9944836550</a>
+              </div>
+              <button class="copy-small-btn" (click)="copyText('+919944836550', 'Phone')">
+                <span class="material-symbols-outlined">content_copy</span>
+              </button>
+            </div>
+
+            <div class="method-item">
+              <div class="method-icon">
+                <span class="material-symbols-outlined">link</span>
+              </div>
+              <div class="method-details">
+                <div class="method-label">LinkedIn Profile</div>
+                <a href="https://www.linkedin.com/in/harini711" target="_blank" rel="noopener noreferrer" class="method-val">
+                  linkedin.com/in/harini711
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Form -->
+        <div class="contact-form-card">
+          <h3 class="card-headline">Send a Direct Message</h3>
+          <p class="card-subtext">Fill in the form to open your email client with pre-formatted details.</p>
+
+          <form (ngSubmit)="onSubmitContact()">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Your Name *</label>
+                <input type="text" class="form-input" [(ngModel)]="contactForm.name" name="name" required placeholder="e.g. Jane Doe">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Your Email *</label>
+                <input type="email" class="form-input" [(ngModel)]="contactForm.email" name="email" required placeholder="jane@company.com">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" class="form-input" [(ngModel)]="contactForm.subject" name="subject" placeholder="Opportunity / Project Discussion">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" rows="4" [(ngModel)]="contactForm.message" name="message" placeholder="Hi Harini, we'd like to discuss..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <span class="material-symbols-outlined">send</span>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========================================================
+     MODAL DEEP-DIVE FOR PROJECTS
+     ======================================================== -->
+@if (selectedProject()) {
+  <div class="modal-backdrop no-print" (click)="closeProjectModal()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">{{ selectedProject()?.category }} Project</span>
+          <h3 class="modal-title">{{ selectedProject()?.title }}</h3>
+          <div class="modal-meta">{{ selectedProject()?.duration }}</div>
+        </div>
+        <button class="modal-close-btn" (click)="closeProjectModal()">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-summary">{{ selectedProject()?.summary }}</p>
+
+        <div class="modal-section-title">Technologies Used:</div>
+        <div class="tech-stack-row">
+          @for (tech of selectedProject()?.technologies; track tech) {
+            <span class="tech-tag">{{ tech }}</span>
+          }
+        </div>
+
+        <div class="modal-section-title">All Detailed Responsibilities & Deliverables:</div>
+        <ul class="modal-resp-list">
+          @for (item of selectedProject()?.responsibilities; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="closeProjectModal()">Close</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ========================================================
+     PRINT-ONLY RESUME FORMATTER (Triggered by window.print())
+     ======================================================== -->
+<div class="print-only-resume">
+  <table class="print-page-table">
+    <thead>
+      <tr><td><div class="print-page-spacer"></div></td></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="print-page-cell">
+          <div class="print-header">
+    <h1 class="print-name">Harini Prabhu</h1>
+    <div class="print-subhead">Full Stack Developer with 2+ years of experience</div>
+    <p class="print-summary">
+      Full Stack Developer with 2+ years of experience in designing, developing, and maintaining enterprise web applications
+      using Angular, React.js, Node.js, TypeScript, JavaScript, and SQL. Experienced in building scalable and responsive
+      web applications, developing reusable UI components, integrating RESTful APIs, optimizing application performance,
+      and implementing secure business workflows. Proven track record of developing 35+ reusable UI components, resolving
+      100+ production issues, improving application performance by 25%, and delivering high-quality solutions in Agile environments.
+    </p>
+    <div class="print-contacts">
+      <span>harini.bharath711&#64;gmail.com</span> | 
+      <span>+91-9944836550</span> | 
+      <span>www.linkedin.com/in/harini711</span>
+    </div>
+  </div>
+
+  <div class="print-section">
+    <h2 class="print-sec-title">Skillset</h2>
+    <div class="print-skill-grid">
+      <div><strong>Frontend:</strong> Angular, React.js, TypeScript, HTML, CSS, Angular Material</div>
+      <div><strong>Backend:</strong> Node.js, REST API Integration</div>
+      <div><strong>Tools:</strong> Git, GitHub</div>
+      <div>Python basics.</div>
+    </div>
+  </div>
+
+  <div class="print-section">
+    <h2 class="print-sec-title">Work Experience</h2>
+    <div class="print-job">
+      <div class="print-job-title">Software Engineer I, Bizmetric Private Limited | Aug 2024 – Present</div>
+
+      <div class="print-project">
+        <strong>Project: Oilfield Asset Monitoring System (Service-Based Project) | Jan 2025 – Present</strong><br>
+        <em>Technologies: Angular, TypeScript, Node.js, MySQL</em>
+        <ul>
+          <li>Developed 20+ reusable Angular components for asset monitoring, anomaly management, inventory tracking, and critical location visualization.</li>
+          <li>Designed responsive dashboards using Angular Material to improve user experience across multiple devices.</li>
+          <li>Implemented hierarchical navigation enabling users to drill down through multiple asset levels.</li>
+          <li>Built dynamic forms with validations for inventory and anomaly management.</li>
+          <li>Integrated RESTful APIs for seamless retrieval and updating of asset information.</li>
+          <li>Optimized UI rendering and API interactions, contributing to approximately 25% faster page load performance.</li>
+          <li>Collaborated with backend developers and QA teams in an Agile environment to deliver new features.</li>
+          <li>Resolved 100+ production bugs and enhancement requests, improving application stability and user satisfaction.</li>
+          <li>Participated in code reviews and followed clean coding best practices.</li>
+        </ul>
+      </div>
+
+      <div class="print-project">
+        <strong>Project: HR Management Application (Product-Based Project) | Mar 2026 – Jun 2026</strong><br>
+        <em>Technologies: React.js, JavaScript, Node.js, REST APIs</em>
+        <ul>
+          <li>Developed 5+ reusable React.js components for HR management workflows.</li>
+          <li>Implemented secure employee authentication and login functionality.</li>
+          <li>Built Leave Management modules for leave application, approval, and tracking.</li>
+          <li>Developed Company Policies module for centralized access to organizational documents.</li>
+          <li>Implemented Candidate Onboarding functionality for collecting and managing employee documents.</li>
+          <li>Built Background Verification workflows to track verification status and approval processes.</li>
+          <li>Integrated RESTful APIs for employee, leave, onboarding, and verification modules.</li>
+          <li>Improved UI responsiveness and application performance through component optimization.</li>
+          <li>Collaborated with backend developers to implement end-to-end business requirements.</li>
+        </ul>
+      </div>
+
+      <div class="print-project">
+        <strong>Project: Staff Maintenance / Management Application (Product-Based Project) | Sep 2024 – Dec 2024</strong><br>
+        <em>Technologies: Angular, TypeScript</em>
+        <ul>
+          <li>Developed Angular modules for staff maintenance and employee management.</li>
+          <li>Implemented role-based approval workflows and permission management.</li>
+          <li>Created reusable UI components and responsive forms with validations.</li>
+          <li>Improved workflow efficiency by streamlining employee data management.</li>
+          <li>Collaborated with cross-functional teams to implement new business requirements.</li>
+          <li>Performed debugging, testing, and production support.</li>
+        </ul>
+      </div>
+
+      <div class="print-project">
+        <strong>Project: Automation & Configuration | Aug 2024 – Dec 2024</strong><br>
+        <em>Technologies: Python, JavaScript</em>
+        <ul>
+          <li>Developed Python automation scripts for Oracle BICC job scheduling and validation.</li>
+          <li>Automated monitoring and validation processes, reducing manual effort by approximately 40%.</li>
+          <li>Built JavaScript utilities to dynamically generate YAML configuration files.</li>
+          <li>Improved workflow efficiency by automating repetitive operational tasks.</li>
+          <li>Assisted in debugging and enhancing automation processes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="print-section">
+    <h2 class="print-sec-title">Education</h2>
+    <div><strong>Bachelor of Engineering - Computer Science and Engineering (2019 – 2023)</strong></div>
+    <div>Avinashilingam Institute for Home Science and Higher Education for Women, Coimbatore, Tamil Nadu.</div>
+  </div>
+
+  <div class="print-section">
+    <h2 class="print-sec-title">Achievement & Recognition</h2>
+    <ul>
+      <li>Received the <strong>Spot Award</strong> for demonstrating strong ownership and delivering high-quality project contributions.</li>
+      <li>Recognized for active participation in and organization of various events and team engagement initiatives.</li>
+    </ul>
+  </div>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr><td><div class="print-page-spacer"></div></td></tr>
+    </tfoot>
+  </table>
+</div>
